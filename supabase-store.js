@@ -3,7 +3,7 @@
   const config = window.SVI_SUPABASE || {};
   const account = $('cloudAccount');
   const quoteStatus = () => $('estimateStatus');
-  let client = null;
+  let client = window.sviSupabaseClient || null;
 
   function setStatus(message) {
     const status = quoteStatus();
@@ -96,7 +96,8 @@
 
   async function boot() {
     if (!config.url || !config.publishableKey || !window.supabase?.createClient) { renderAccount(null); return; }
-    client = window.supabase.createClient(config.url, config.publishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    client = window.sviSupabaseClient || window.supabase.createClient(config.url, config.publishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    window.sviSupabaseClient = client;
     window.addEventListener('svi:save-estimates', event => syncCloudEstimates(event.detail));
     client.auth.onAuthStateChange((_event, session) => {
       renderAccount(session);
