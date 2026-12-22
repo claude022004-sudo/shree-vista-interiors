@@ -23,7 +23,7 @@
       timeout = setTimeout(async () => {
         await client.auth.signOut();
         goToLogin('timeout');
-      }, 10000);
+      }, 86400000);
     };
     ['click', 'keydown', 'pointerdown', 'scroll', 'touchstart'].forEach(event => addEventListener(event, extendSession, { passive: true }));
     extendSession();
